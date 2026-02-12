@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Default (Dark) */
+    --cyber-bg: #0f172a;
+    --cyber-surface: #1e293b;
+    --cyber-card: #334155;
+    --cyber-border: #475569;
+    --cyber-primary: #38bdf8;
+    --cyber-secondary: #fb923c;
+    --cyber-accent: #fcd34d;
+    --cyber-text-main: #f8fafc;
+    --cyber-text-muted: #94a3b8;
+  }
+
+  .light {
+    --cyber-bg: #f8fafc;
+    --cyber-surface: #ffffff;
+    --cyber-card: #f1f5f9;
+    --cyber-border: #e2e8f0;
+    --cyber-primary: #0284c7;
+    --cyber-secondary: #ea580c;
+    --cyber-accent: #d97706;
+    --cyber-text-main: #0f172a;
+    --cyber-text-muted: #64748b;
+  }
+
+  .cyberpunk {
+    --cyber-bg: #0a0e27;
+    --cyber-surface: #131829;
+    --cyber-card: #1a1f3a;
+    --cyber-border: #252b47;
+    --cyber-primary: #00d4ff;
+    --cyber-secondary: #ff6b35;
+    --cyber-accent: #ffd60a;
+    --cyber-text-main: #ffffff;
+    --cyber-text-muted: #7c8db5;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cyber-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cyber-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyber-primary); /* slightly different opacity handling in css vars is tricky, keeping simple */
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: var(--cyber-surface); /* Fallback */
+  background: color-mix(in srgb, var(--cyber-surface) 70%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--cyber-border) 50%, transparent);
+}
+
+/* Animated scan line effect */
+.scan-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyber-primary), transparent);
+  animation: scan-line 8s linear infinite;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Number counter animation */
+@keyframes number-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+  }
+}
+
+.profit-number {
+  animation: number-glow 2s ease-in-out infinite;
+  color: #00ff88;
+}
+
+.loss-number {
+  animation: number-glow 2s ease-in-out infinite;
+  color: #ff3366;
+}
+
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, #252b47 1px, transparent 1px),
+    linear-gradient(to bottom, #252b47 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Hover effects for cards */
+.cyber-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cyber-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+  border-color: rgba(0, 212, 255, 0.5);
+}
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid rgba(0, 212, 255, 0.1);
+  border-top-color: #00d4ff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Tooltip styles */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  background: rgba(26, 31, 58, 0.95);
+  border: 1px solid #00d4ff;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  margin-bottom: 8px;
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+/* Pulse animation for live updates */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+  }
+}
+
+.live-indicator {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
